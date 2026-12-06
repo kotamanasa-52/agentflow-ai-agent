@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentFlow — AI Workspace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="/">
+            <span class="brand-mark">✳</span>
+            <span>agentflow</span>
+        </a>
+
+        <button class="new-chat" onclick="clearChat()">
+            <span>＋</span> New conversation
+        </button>
+
+        <div class="nav-label">WORKSPACE</div>
+        <div class="nav-item active">
+            <span>◫</span> Assistant
+        </div>
+        <div class="nav-item">
+            <span>◷</span> Conversations
+        </div>
+        <div class="nav-item">
+            <span>◇</span> Memory
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">A</div>
+            <div class="profile-info">
+                <strong>AgentFlow</strong>
+                <small>Personal AI workspace</small>
+            </div>
+            <span class="profile-menu">•••</span>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong>Assistant</strong>
+            </div>
+            <div class="connection-status">
+                <span class="online-dot"></span> System online
+            </div>
+        </header>
+
+        <section class="content-area">
+
+            <div class="hero">
+                <div class="hero-symbol">✳</div>
+                <div class="eyebrow">YOUR PERSONAL AI AGENT</div>
+                <h1>Ideas into action.<br><span>One conversation away.</span></h1>
+                <p>Ask questions, use intelligent tools, and build context with an assistant that remembers.</p>
+            </div>
+
+            <div class="prompt-grid">
+                <button class="prompt-card" onclick="sendSuggestedPrompt('What is 25 multiplied by 4?')">
+                    <span class="prompt-icon violet">⌗</span>
+                    <span class="prompt-title">Quick calculations</span>
+                    <span class="prompt-subtitle">Solve mathematical problems</span>
+                    <span class="prompt-arrow">↗</span>
+                </button>
+
+                <button class="prompt-card" onclick="sendSuggestedPrompt('What is the current date and time?')">
+                    <span class="prompt-icon blue">◷</span>
+                    <span class="prompt-title">Date & time</span>
+                    <span class="prompt-subtitle">Get the current date and time</span>
+                    <span class="prompt-arrow">↗</span>
+                </button>
+
+                <button class="prompt-card" onclick="sendSuggestedPrompt('Remember that my favourite programming language is Python.')">
+                    <span class="prompt-icon pink">◇</span>
+                    <span class="prompt-title">Save a memory</span>
+                    <span class="prompt-subtitle">Remember useful information</span>
+                    <span class="prompt-arrow">↗</span>
+                </button>
+
+                <button class="prompt-card" onclick="sendSuggestedPrompt('What is my favourite programming language?')">
+                    <span class="prompt-icon green">⌕</span>
+                    <span class="prompt-title">Recall information</span>
+                    <span class="prompt-subtitle">Retrieve something you remember</span>
+                    <span class="prompt-arrow">↗</span>
+                </button>
+            </div>
+
+            <div class="conversation-area" id="chatBox">
+                {% for role, message in history %}
+                    <div class="message {{ role }}">
+                        <strong>{{ "You" if role == "user" else "AgentFlow" }}</strong>
+                        <p>{{ message }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="composer">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Message AgentFlow..."
+                    autocomplete="off"
+                >
+                <button id="sendButton" onclick="sendMessage()" aria-label="Send message">↑</button>
+            </div>
+
+            <div class="composer-footer">
+                <span id="status">Ready when you are.</span>
+                <span>AgentFlow can make mistakes. Verify important information.</span>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            <span>AGENTFLOW</span>
+            <span>Powered by Gemini · Python · SQLite</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
